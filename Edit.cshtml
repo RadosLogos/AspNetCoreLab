@@ -1,0 +1,167 @@
+﻿@page
+@model StricWorkflowInsight.WebRazor.Pages.Workflows.EditModel
+@{
+    ViewData["Title"] = "Edit Workflow";
+}
+
+<h3>Edit Workflow</h3>
+
+<hr />
+<div class="row">
+    <form method="post" id="editForm">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <input type="hidden" asp-for="Workflow.Id" />
+        <input type="hidden" asp-for="Workflow.IsActive" />
+        <input type="hidden" asp-for="Workflow.RowVersion" />
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-xl-8">
+                <div class="form-group">
+                    <label asp-for="Workflow.FlowName" class="control-label"></label>
+                    <input asp-for="Workflow.FlowName" class="form-control" />
+                    <span asp-validation-for="Workflow.FlowName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Workflow.FlowType" class="control-label"></label>
+                    <input asp-for="Workflow.FlowType" class="form-control" />
+                    <span asp-validation-for="Workflow.FlowType" class="text-danger"></span>
+                </div>
+                @*
+                <div class="form-group form-check">
+                    <label class="form-check-label">
+
+                        <!-- 1. The Visible Checkbox Input -->
+                        <input type="checkbox"
+                               name="Workflow.IsActive"
+                               value="true"
+                               class="form-check-input"
+                                @(Model.Workflow.IsActive == true ? "checked" : "") />
+
+                        <!-- 2. The Required Hidden Input -->
+                        <!-- This ensures a 'false' value is sent when the box is unchecked. -->
+                        <input type="hidden" name="Workflow.IsActive" value="false" />
+
+                        <!-- 3. The Label -->
+                        @Html.DisplayNameFor(model => model.Workflow.IsActive)
+                    </label>
+                </div>
+                *@
+                @*
+                <div class="form-group">
+                    <input type="checkbox" name="Workflow.IsActive" 
+                        @(Model.Workflow.IsActive == true? "checked" : "") />
+                    <label asp-for="Workflow.IsActive" class="form-check-label"></label>
+                </div>
+                <label class="form-check-label">
+                    @Html.CheckBoxFor(model => (bool) model.Workflow.IsActive)
+                    @Html.DisplayNameFor(model => model.Workflow.IsActive)
+                </label>   
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Workflow.IsActive" />
+                    @Html.DisplayNameFor(model => model.Workflow.IsActive)
+                </label>
+                <div class="form-group form-check">
+                    <input asp-for="Workflow.IsActive" class="form-check-input" />
+                    <label asp-for="Workflow.IsActive" class="form-check-label"></label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Workflow.IsActive" class="form-check-input" id="isActiveCheckbox" />
+                    <label class="form-check-label" for="isActiveCheckbox">
+                        @Html.DisplayNameFor(model => model.Workflow.IsActive)
+                    </label>
+                </div>
+                *@
+
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4 col-xl-4">
+                <div class="form-group">
+                    <label asp-for="Workflow.CreatedAt" class="control-label"></label>
+                    <input asp-for="Workflow.CreatedAt" class="form-control" type="date" readonly />
+                    <span asp-validation-for="Workflow.CreatedAt" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Workflow.CreatedBy" class="control-label"></label>
+                    <input asp-for="Workflow.CreatedBy" class="form-control" readonly />
+                    <span asp-validation-for="Workflow.CreatedBy" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="form-group mb-3">
+                    <label asp-for="Workflow.Description" class="control-label"></label>
+                    <input type="hidden" asp-for="Workflow.Description" id="description_hidden_input" />
+
+                    <!-- This div is the visible Quill Editor -->
+                    <div id="editor-container" style="height: 200px; background-color: white;"></div>
+
+                    <span asp-validation-for="Workflow.Description" class="text-danger"></span>
+                </div>
+                @*
+                <div class="form-group mb-3">
+                    <label asp-for="Workflow.Description" class="control-label"></label>
+                    <textarea asp-for="Workflow.Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Workflow.Description" class="text-danger"></span>
+                </div>
+                *@
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                <div class="form-group">
+                    <label asp-for="Workflow.MermaidSyntax" class="control-label">Mermaid Diagram Syntax</label>
+                    <textarea asp-for="Workflow.MermaidSyntax" class="form-control" rows="15"></textarea>
+                    <span asp-validation-for="Workflow.MermaidSyntax" class="text-danger"></span>
+                    <small class="form-text text-muted">Edit the Mermaid code to change your flow chart or diagram.
+                        <a href="https://mermaid.js.org/" target="_blank">Refer the mermaid documents.</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group mt-3">
+            <input type="submit" value="Save Changes" class="btn btn-primary" />
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Initialize Quill editor
+        var quill = new Quill('#editor-container', {
+            theme: 'snow', // Snow theme for a simple, clean look
+            modules: {
+                toolbar: [
+                    ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+                    ['blockquote', 'code-block'],
+                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                    [{ 'color': [] }, { 'background': [] }],          // dropdown with defaults
+                    ['clean']                                         // remove formatting
+                ]
+            },
+            placeholder: 'Enter your workflow description here...'
+        });
+
+        // 1. Load existing content from the model into the editor on page load
+        const initialHtmlContent = document.getElementById('description_hidden_input').value;
+        if (initialHtmlContent) {
+            quill.root.innerHTML = initialHtmlContent;
+        }
+
+        // 2. Set up event listener to transfer content before form submission
+        document.getElementById('editForm').addEventListener('submit', function (event) {
+            // Get the HTML content from the Quill editor
+            var htmlContent = quill.root.innerHTML;
+
+            // Update the value of the hidden input field bound to Workflow.Description
+            document.getElementById('description_hidden_input').value = htmlContent;
+        });
+
+    </script>
+}

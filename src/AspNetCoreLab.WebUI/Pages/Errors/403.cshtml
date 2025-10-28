@@ -1,0 +1,26 @@
+﻿@page
+@model AspNetCoreLab.WebUI.Pages.Errors._403Model
+@{
+    ViewData["Title"] = "Access Denied";
+    Layout = "_Layout"; 
+}
+
+<div class="container text-center mt-5">
+    <h1 class="display-1 text-warning">403</h1>
+    <h2 class="display-4">Access Denied</h2>
+    <p class="lead">You do not have permission to view this resource.</p>
+    
+    @if (!string.IsNullOrEmpty(Model.OriginalPath))
+    {
+        <p>You tried to reach the following page, but access was denied:</p>
+        <div class="alert alert-danger" role="alert">
+            <strong>@Model.OriginalPath</strong>
+        </div>
+    }
+    <hr>
+    <p>
+        If you believe this is an error, please contact your administrator.
+        <br>
+        <a asp-page="/Index" class="btn btn-secondary mt-3">Go Back Home</a>
+    </p>
+</div>

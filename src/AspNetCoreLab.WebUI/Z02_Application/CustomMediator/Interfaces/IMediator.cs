@@ -1,0 +1,6 @@
+﻿namespace AspNetCoreLab.WebUI.Z02_Application.CustomMediator.Interfaces;
+
+public interface IMediator
+{
+    Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken = default);
+}
